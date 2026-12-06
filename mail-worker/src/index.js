@@ -45,3 +45,16 @@ export default {
 		await oauthService.clearNoBindOathUser({ env })
 	},
 };
+
+// Compatibility: the previously deployed version created Durable Objects
+// of class MailHub, so the class must stay exported for deploys to succeed.
+export class MailHub {
+	constructor(state, env) {
+		this.state = state;
+		this.env = env;
+	}
+
+	async fetch() {
+		return new Response('Realtime is not available in this build', { status: 501 });
+	}
+}
