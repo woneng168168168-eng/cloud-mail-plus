@@ -1,5 +1,5 @@
 name = "cloud-mail"
-routes = [{ pattern = "mail.example.com", custom_domain = true }]	#改成你自己的邮箱域名
+routes = [{ pattern = "mail.song168.kdns.fr", custom_domain = true }]
 main = "src/index.js"
 compatibility_date = "2025-06-04"
 keep_vars = true
@@ -7,46 +7,31 @@ keep_vars = true
 [observability]
 enabled = true
 
-
-
-
-#[[send_email]]
-#name = "email"			#CF发件, 配置后优先使用
-
-
 [[d1_databases]]
 binding = "db"
-database_name = "cloud-mail-db"
-database_id = "YOUR_D1_DATABASE_ID"		#wrangler d1 create 后填入
+database_name = "mail"
+database_id = "a6bf39a5-f376-4bb3-bafc-d4486e9c19ae"
 
 [[kv_namespaces]]
 binding = "kv"
-id = "YOUR_KV_NAMESPACE_ID"			#wrangler kv namespace create 后填入
-
-[[r2_buckets]]
-binding = "r2"
-bucket_name = "cloud-mail"
+id = "d6cb830e85a04196ba74ca2dad02fb09"
 
 [ai]
 binding = "ai"
 
 [assets]
-binding = "assets"			#静态资源绑定名默认不可修改
-directory = "./dist"		#前端vue项目打包的静态资源存放位置,默认dist
+binding = "assets"
+directory = "./dist"
 not_found_handling = "single-page-application"
-run_worker_first = true
+run_worker_first = ["/api/*", "/oss/*", "/static/*", "/attachments/*", "/proxy", "/realtime"]
 
 [triggers]
-crons = ["0 * * * *"]		#每小时执行；resetDaySendCount 仅在 UTC 0 点生效
-
+crons = ["0 * * * *"]
 
 [vars]
-#ai_model = ""			#ai模型,不填默认使用@cf/meta/llama-3.1-8b-instruct-fast
-#analysis_cache = false		#是否开启分析数据缓存
-#orm_log = false			#是否sql日志
-domain = ["example.com"]				#邮件域名可配置多个 示例: ["example1.com","example2.com"]
-admin = "admin@example.com"					#管理员的邮箱	示例: admin@example.com
-jwt_secret = "YOUR_JWT_SECRET"					#jwt密钥,随便生成一串随机字符
+domain = ["song168.kdns.fr"]
+admin = "admin@song168.kdns.fr"
 
 [build]
-command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
+command = "cd ../mail-vue && pnpm install && pnpm build"
+watch_dir = "../mail-vue"
