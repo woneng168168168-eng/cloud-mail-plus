@@ -35,3 +35,5 @@ admin = "admin@song168.kdns.fr"
 [build]
 command = "cd ../mail-vue && pnpm install && pnpm build"
 watch_dir = "../mail-vue"
+
+# Brevo
