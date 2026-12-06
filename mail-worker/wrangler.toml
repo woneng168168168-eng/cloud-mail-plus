@@ -37,3 +37,12 @@ command = "cd ../mail-vue && pnpm install && pnpm build"
 watch_dir = "../mail-vue"
 
 # Brevo
+
+# Keep the Durable Object class/binding created by the previously
+# deployed version so deploys do not fail on the existing MailHub objects.
+[[durable_objects.bindings]]
+name = "ws"
+class_name = "MailHub"
+
+[[send_email]]
+name = "forward"
