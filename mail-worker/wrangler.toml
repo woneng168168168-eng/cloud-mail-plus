@@ -1,5 +1,5 @@
 name = "cloud-mail"
-routes = [{ pattern = "mail.song168.kdns.fr", custom_domain = true }]
+workers_dev = true
 main = "src/index.js"
 compatibility_date = "2025-06-04"
 keep_vars = true
@@ -10,11 +10,27 @@ enabled = true
 [[d1_databases]]
 binding = "db"
 database_name = "mail"
-database_id = "a6bf39a5-f376-4bb3-bafc-d4486e9c19ae"
+database_id = "b8a3bf21-1fe0-4aa4-8c23-71d5385b985d"
 
 [[kv_namespaces]]
 binding = "kv"
-id = "d6cb830e85a04196ba74ca2dad02fb09"
+id = "edabb573865f49b8b683e0d649869cee"
+
+[[kv_namespaces]]
+binding = "BACKUP_KV_1"
+id = "6868def42c814ac1becc981d84c06d8b"
+
+[[kv_namespaces]]
+binding = "BACKUP_KV_2"
+id = "6c39b0a11a2a48a9bf7948c8270e7ee1"
+
+[[kv_namespaces]]
+binding = "BACKUP_KV_3"
+id = "55063ae0144c418399eecbc01a862cab"
+
+[[kv_namespaces]]
+binding = "BACKUP_KV_4"
+id = "7b2bc6df5d214ea88c76aa8d45850961"
 
 [ai]
 binding = "ai"
@@ -36,13 +52,13 @@ admin = "admin@song168.kdns.fr"
 command = "cd ../mail-vue && pnpm install && pnpm build"
 watch_dir = "../mail-vue"
 
-# Brevo
-
-# Keep the Durable Object class/binding created by the previously
-# deployed version so deploys do not fail on the existing MailHub objects.
 [[durable_objects.bindings]]
 name = "ws"
 class_name = "MailHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MailHub"]
 
 [[send_email]]
 name = "forward"
